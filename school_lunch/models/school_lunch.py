@@ -163,9 +163,10 @@ class Kid(models.Model):
     pricelist_id = fields.Many2one("product.pricelist", string="Pricelist")
     active = fields.Boolean("Active", default=True)
 
-    _sql_constraints = [
-        ("uuid_uniq", "unique(uuid)", "UUID field must be unique per kid!"),
-    ]
+    _uuid_uniq = models.Constraint(
+        'unique(uuid)',
+        "UUID field must be unique per kid!",
+    )
 
     @api.depends("firstname", "lastname", "class_id")
     def _compute_shortname(self):
