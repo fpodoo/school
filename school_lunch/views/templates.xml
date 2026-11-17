@@ -22,18 +22,14 @@
                 <div id="wrap"/>
                 <div class="container">
                     <h1 class="mt-4">
-                        Lunch: <t t-call="school_lunch.website_month_display">
-                            <t t-set="month" t-value="date.month"/>
-                        </t>
+                        Lunch: <t t-call="school_lunch.website_month_display" month="date.month"/>
                         <t t-esc="date.strftime('%Y')"/>
                         <a
                             t-attf-href="/menu/#{int((date-dmonth).timestamp())}"
                             class="btn btn-outline-secondary float-right"
                         >
                             <i class="fa fa-arrow-left"/>
-                            <t t-call="school_lunch.website_month_display">
-                                <t t-set="month" t-value="(date-dmonth).month"/>
-                            </t>
+                            <t t-call="school_lunch.website_month_display" month="(date-dmonth).month"/>
                             <t t-esc="(date-dmonth).strftime('%Y')"/>
                         </a>
                         <a
@@ -41,9 +37,7 @@
                             class="btn btn-outline-secondary float-right"
                         >
                             <i class="fa fa-arrow-right"/>
-                            <t t-call="school_lunch.website_month_display">
-                                <t t-set="month" t-value="(date+dmonth).month"/>
-                            </t>
+                            <t t-call="school_lunch.website_month_display" month="(date+dmonth).month"/>
                             <t t-esc="(date+dmonth).strftime('%Y')"/>
                         </a>
                     </h1>
@@ -58,9 +52,7 @@
                 <div id="wrap"/>
                 <div class="container">
                     <h1 class="mt-4">
-                        Lunch: <t t-call="school_lunch.website_month_display">
-                            <t t-set="month" t-value="date.month"/>
-                        </t>
+                        Lunch: <t t-call="school_lunch.website_month_display" month="date.month"/>
                         <t t-esc="(date+dmonth).strftime('%Y')"/>
                         <a href="/menu" class="btn btn-link">
                                 Order Now <i class="fa fa-arrow-right"/>
@@ -70,9 +62,7 @@
                             class="btn btn-outline-secondary float-right"
                         >
                             <i class="fa fa-arrow-left"/>
-                            <t t-call="school_lunch.website_month_display">
-                                <t t-set="month" t-value="(date-dmonth).month"/>
-                            </t>
+                            <t t-call="school_lunch.website_month_display" month="(date-dmonth).month"/>
                             <t t-esc="(date-dmonth).strftime('%Y')"/>
                         </a>
                         <a
@@ -80,9 +70,7 @@
                             class="btn btn-outline-secondary float-right"
                         >
                             <i class="fa fa-arrow-right"/>
-                            <t t-call="school_lunch.website_month_display">
-                                <t t-set="month" t-value="(date+dmonth).month"/>
-                            </t>
+                            <t t-call="school_lunch.website_month_display" month="(date+dmonth).month"/>
                             <t t-esc="(date+dmonth).strftime('%Y')"/>
                         </a>
                     </h1>
