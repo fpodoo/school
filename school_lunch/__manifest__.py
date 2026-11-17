@@ -18,7 +18,7 @@
     "license": "OEEL-1",
     # always loaded
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "data/school_lunch_email.xml",
         "data/school_lunch.allergy.csv",
         "data/school_lunch.xml",
