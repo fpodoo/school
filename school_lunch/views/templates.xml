@@ -28,7 +28,7 @@
                             t-attf-href="/menu/#{int((date-dmonth).timestamp())}"
                             class="btn btn-outline-secondary float-right"
                         >
-                            <i class="fa fa-arrow-left"/>
+                            <i class="oi" data-icon="arrow_back"/>
                             <t t-call="school_lunch.website_month_display" month="(date-dmonth).month"/>
                             <t t-esc="(date-dmonth).strftime('%Y')"/>
                         </a>
@@ -36,7 +36,7 @@
                             t-attf-href="/menu/#{int((date+dmonth).timestamp())}"
                             class="btn btn-outline-secondary float-right"
                         >
-                            <i class="fa fa-arrow-right"/>
+                            <i class="oi" data-icon="arrow_forward"/>
                             <t t-call="school_lunch.website_month_display" month="(date+dmonth).month"/>
                             <t t-esc="(date+dmonth).strftime('%Y')"/>
                         </a>
@@ -55,13 +55,13 @@
                         Lunch: <t t-call="school_lunch.website_month_display" month="date.month"/>
                         <t t-esc="(date+dmonth).strftime('%Y')"/>
                         <a href="/menu" class="btn btn-link">
-                                Order Now <i class="fa fa-arrow-right"/>
+                                Order Now <i class="oi" data-icon="arrow_forward"/>
                         </a>
                         <a
                             t-attf-href="/menu/agenda/#{int((date-dmonth).timestamp())}"
                             class="btn btn-outline-secondary float-right"
                         >
-                            <i class="fa fa-arrow-left"/>
+                            <i class="oi" data-icon="arrow_back"/>
                             <t t-call="school_lunch.website_month_display" month="(date-dmonth).month"/>
                             <t t-esc="(date-dmonth).strftime('%Y')"/>
                         </a>
@@ -69,7 +69,7 @@
                             t-attf-href="/menu/agenda/#{int((date+dmonth).timestamp())}"
                             class="btn btn-outline-secondary float-right"
                         >
-                            <i class="fa fa-arrow-right"/>
+                            <i class="oi" data-icon="arrow_forward"/>
                             <t t-call="school_lunch.website_month_display" month="(date+dmonth).month"/>
                             <t t-esc="(date+dmonth).strftime('%Y')"/>
                         </a>
@@ -145,14 +145,14 @@
                             <li t-foreach="my_kids" t-as="kid">
                                 <t t-out="kid.shortname"/>
                                 <a t-attf-href="/school/kid/remove/#{kid.id}" class="text-danger">
-                                    <span class="fa fa-times"/>
+                                    <span class="oi" data-icon="close"/>
                                 </a>
                             </li>
                         </ul>
                     </div>
                     <div class="mb128 mt64">
                         <a href="/menu" class="btn btn-secondary">
-                            <i class="fa fa-arrow-right"/>
+                            <i class="oi" data-icon="arrow_forward"/>
                             &amp;nbsp; Go to Menu
                         </a>
                     </div>
