@@ -123,7 +123,7 @@ class SchoolLunch(http.Controller):
         request.session["mykids"] = d
         return request.redirect("/school/kids")
 
-    @http.route(["/school/order_set"], type="json", auth="public", website=True, methods=["POST"], sitemap=False)
+    @http.route(["/school/order_set"], type="jsonrpc", auth="public", website=True, methods=["POST"], sitemap=False)
     def school_order_set(self, orders, **kwargs):
         if not orders:
             return False
@@ -172,7 +172,7 @@ class SchoolLunch(http.Controller):
 
         return True
 
-    @http.route(["/school/order_prepare"], type="json", auth="public", website=True, methods=["POST"], sitemap=False)
+    @http.route(["/school/order_prepare"], type="jsonrpc", auth="public", website=True, methods=["POST"], sitemap=False)
     def school_order_prepare(self, date=None, **kwargs):
         max_day = request.env.company.lunch_block
         cron = request.env.ref("school_lunch.school_menu_reminder")
@@ -243,7 +243,7 @@ class SchoolLunch(http.Controller):
             )
         return result
 
-    @http.route(["/school/classes_get"], type="json", auth="public", website=True, methods=["POST"], sitemap=False)
+    @http.route(["/school/classes_get"], type="jsonrpc", auth="public", website=True, methods=["POST"], sitemap=False)
     def school_classes_get(self, class_id=None, **kwargs):
         classes = request.env["school_lunch.class_name"].search([])
         if not class_id:
