@@ -18,4 +18,11 @@
             </form>
         </field>
     </record>
+
+    <record id="action_open_guest_wizard" model="ir.actions.server">
+        <field name="name">Guest Reservation</field>
+        <field name="model_id" ref="school_lunch.model_guest_reservation_wizard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.open_guest_wizard()</field>
+    </record>
 </odoo>

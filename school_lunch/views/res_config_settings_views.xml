@@ -64,10 +64,4 @@
         <field name="view_mode">form</field>
         <field name="context">{'module' : 'school_lunch', 'bin_size': False}</field>
     </record>
-    <menuitem
-        name="Settings"
-        id="school_lunch.config_settings"
-        parent="school_lunch.config"
-        action="lunch_config_settings_action"
-    />
 </odoo>

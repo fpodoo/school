@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_lunch_kid_search" model="ir.ui.view">
+        <field name="name">school.lunch.kid.search</field>
+        <field name="model">school_lunch.kid</field>
+        <field name="arch" type="xml">
+            <search string="Search Kids">
+                <field name="name"/>
+                <field name="parent_ids"/>
+                <field name="allergy_ids"/>
+                <field name="class_id"/>
+                <group>
+                    <filter string="Classes" name="group_class_id" domain="[]" context="{'group_by': 'class_id'}"/>
+                </group>
+           </search>
+        </field>
+    </record>
+
+    <record id="kid_view_form" model="ir.ui.view">
+        <field name="name">Kids</field>
+        <field name="model">school_lunch.kid</field>
+        <field name="arch" type="xml">
+            <form string="Kids">
+                <group>
+                    <group>
+                        <label for="firstname"/>
+                        <div class="o_row">
+                            <field name="firstname" placeholder="Firstname"/>
+                            <field name="lastname" placeholder="Lastname"/>
+                        </div>
+                        <field name="class_id"/>
+                        <field name="allergy_ids" widget="many2many_tags"/>
+                    </group>
+                    <group>
+                        <field name="unblock_date"/>
+                        <field name="pricelist_id"/>
+                        <field name="active"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Parents">
+                        <field name="parent_ids"/>
+                    </page>
+                </notebook>
+            </form>
+        </field>
+    </record>
+
+    <record id="kid_view_list" model="ir.ui.view">
+        <field name="name">Kids</field>
+        <field name="model">school_lunch.kid</field>
+        <field name="arch" type="xml">
+            <list string="Kids" multi_edit="1">
+                <field name="name"/>
+                <field name="shortname"/>
+                <field name="allergy_ids"/>
+                <field name="class_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="kid_name_act" model="ir.actions.act_window">
+        <field name="name">Kids</field>
+        <field name="res_model">school_lunch.kid</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

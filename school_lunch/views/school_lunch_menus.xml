@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem name="Lunch" id="school_lunch.root" web_icon="school_lunch,static/description/icon.png">
+        <menuitem name="Menu" id="school_lunch.menu_root">
+            <menuitem name="Menu" id="school_lunch.menu_menu">
+                <menuitem id="school_lunch.menu_menu_list" action="school_lunch.menu_act"/>
+                <menuitem id="school_lunch.menu_menu_calendar" action="school_lunch.menu_cal_act"/>
+                <menuitem id="school_lunch.menu_menu_calendar_print" action="school_lunch.menu_act_url"/>
+            </menuitem>
+            <menuitem id="school_lunch.menu_order" action="school_lunch.order_act"/>
+            <menuitem id="school_lunch.menu_order_gantt" action="school_lunch.order_gantt_act"/>
+            <menuitem id="school_lunch.menu_guest_reservation" action="school_lunch.action_open_guest_wizard"/>
+        </menuitem>
+        <menuitem name="Reporting" id="school_lunch.menu_reporting">
+            <menuitem id="school_lunch.menu_order_pivot" action="school_lunch.order_pivot_act"/>
+            <menuitem id="school_lunch.menu_order_pivot_class" action="school_lunch.order_pivot_class_act"/>
+        </menuitem>
+        <menuitem name="Configuration" id="school_lunch.config">
+            <menuitem id="school_lunch.allergy_menu" action="school_lunch.allergy_act"/>
+            <menuitem id="school_lunch.class_name_menu" action="school_lunch.class_name_act"/>
+            <menuitem id="school_lunch.kid_name_menu" action="school_lunch.kid_name_act"/>
+            <menuitem id="school_lunch.config_settings" action="school_lunch.lunch_config_settings_action"/>
+        </menuitem>
+    </menuitem>
+</odoo>
