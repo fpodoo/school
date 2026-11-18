@@ -3,7 +3,7 @@
 
 from dateutil.relativedelta import relativedelta
 
-from odoo import _, fields, models
+from odoo import fields, models
 
 
 class ResConfigSettings(models.TransientModel):
@@ -31,7 +31,7 @@ class ResConfigSettings(models.TransientModel):
                 "type": "ir.actions.client",
                 "tag": "display_notification",
                 "params": {
-                    "title": _("Emails are scheduled to be sent in a few minutes"),
+                    "title": self.env._("Emails are scheduled to be sent in a few minutes"),
                     "type": "warning",
                     "sticky": True,
                     "next": {"type": "ir.actions.act_window_close"},

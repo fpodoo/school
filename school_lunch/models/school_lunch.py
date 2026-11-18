@@ -2,7 +2,7 @@ import uuid
 
 from dateutil.relativedelta import relativedelta
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.tools import format_date
 
 
@@ -72,7 +72,7 @@ class Menu(models.Model):
     @api.depends("name", "date")
     def _compute_display_name(self):
         for menu in self:
-            name = menu.name if menu.name else _("New Menu")
+            name = menu.name if menu.name else self.env._("New Menu")
             if self.env.context.get("display") == "simple":
                 menu.display_name = name
             elif self.env.context.get("display") == "description":
@@ -172,9 +172,9 @@ class Kid(models.Model):
     def _compute_shortname(self):
         for kid in self:
             letter_count = 0
-            firstname = kid.firstname if kid.firstname else _("New")
-            lastname = kid.lastname if kid.lastname else _("Kid")
-            class_name = kid.class_id.name if kid.class_id.name else _("New Class")
+            firstname = kid.firstname if kid.firstname else self.env._("New")
+            lastname = kid.lastname if kid.lastname else self.env._("Kid")
+            class_name = kid.class_id.name if kid.class_id.name else self.env._("New Class")
             while (
                 len(
                     self.search(
@@ -199,6 +199,6 @@ class Kid(models.Model):
     @api.depends("firstname", "lastname", "class_id")
     def _compute_fullname(self):
         for kid in self:
-            firstname = kid.firstname if kid.firstname else _("New")
-            lastname = kid.lastname if kid.lastname else _("Kid")
+            firstname = kid.firstname if kid.firstname else self.env._("New")
+            lastname = kid.lastname if kid.lastname else self.env._("Kid")
             kid.name = f"{firstname} {lastname}"

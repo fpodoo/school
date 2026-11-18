@@ -1,4 +1,4 @@
-from odoo import _, fields, models
+from odoo import fields, models
 
 
 class GuestReservationWizard(models.TransientModel):
@@ -12,7 +12,7 @@ class GuestReservationWizard(models.TransientModel):
         wizard_form = self.env.ref("school_lunch.guest_reservation_wizard_form")
 
         return {
-            "name": _("Guest Reservation"),
+            "name": self.env._("Guest Reservation"),
             "type": "ir.actions.act_window",
             "view_type": "form",
             "view_mode": "form",

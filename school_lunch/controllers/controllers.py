@@ -4,7 +4,7 @@ from collections import defaultdict
 
 from dateutil.relativedelta import relativedelta
 
-from odoo import _, http
+from odoo import http
 from odoo.http import request
 
 
@@ -214,13 +214,13 @@ class SchoolLunch(http.Controller):
         }
         for menu in menus:
             WEEKDAYS = {
-                "0": _("Monday"),
-                "1": _("Tuesday"),
-                "2": _("Wednesday"),
-                "3": _("Thursday"),
-                "4": _("Friday"),
-                "5": _("Saturday"),
-                "6": _("Sunday"),
+                "0": request.env._("Monday"),
+                "1": request.env._("Tuesday"),
+                "2": request.env._("Wednesday"),
+                "3": request.env._("Thursday"),
+                "4": request.env._("Friday"),
+                "5": request.env._("Saturday"),
+                "6": request.env._("Sunday"),
             }
             FMT = WEEKDAYS.get(menu.weekday, "") + " " + menu.date.strftime("%d")
             if (not len(result["menus"])) or (result["menus"][-1]["date"] != FMT):
