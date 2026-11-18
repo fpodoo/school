@@ -21,7 +21,6 @@ class ResConfigSettings(models.TransientModel):
     lunch_reminder_template_id = fields.Many2one(
         "mail.template",
         related="company_id.lunch_reminder_template_id",
-        string="Email Template",
         readonly=False,
         default=lambda self: self.env.ref("school_lunch.mail_template_school_lunch"),
     )

@@ -56,7 +56,7 @@
                 <field name="parent_ids"/>
                 <field name="allergy_ids"/>
                 <field name="class_id"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter string="Classes" name="group_class_id" domain="[]" context="{'group_by': 'class_id'}"/>
                 </group>
            </search>
@@ -143,7 +143,7 @@
                 <field name="meal_type"/>
                 <separator/>
                 <filter string="Date" name="filter_date" date="date" default_period="this_month"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter string="Meal Type" name="group_meal_type" domain="[]" context="{'group_by': 'meal_type'}"/>
                     <filter name="group_cook_id" string="Cook" domain="[]" context="{'group_by': 'cook_id'}"/>
                     <filter string="Order Date" name="group_month" domain="[]" context="{'group_by': 'date'}"/>
@@ -285,7 +285,7 @@
                 <separator/>
                 <filter string="Draft Orders" domain="[('state', '=', 'draft')]" name="order_draft"/>
                 <filter string="Confirmed Orders" domain="[('state', '=', 'confirmed')]" name="order_confirm"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="class_id" string="Class" domain="[]" context="{'group_by': 'class_id'}"/>
                     <filter name="class_type" string="Class Type" domain="[]" context="{'group_by': 'class_type'}"/>
                     <filter string="Meal Type" name="group_meal_type" domain="[]" context="{'group_by': 'meal_type'}"/>
