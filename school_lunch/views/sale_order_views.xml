@@ -1,5 +1,4 @@
 <odoo>
-    <data>
     <record id="view_quotation_kid_order_tree" model="ir.ui.view">
       <field name="name">sale.order.kid.tree</field>
       <field name="model">sale.order</field>
@@ -35,6 +34,4 @@
           </field>
       </field>
     </record>
-
-    </data>
 </odoo>

@@ -1,51 +1,48 @@
 <odoo>
-    <data>
     <!-- Top menu item -->
     <menuitem name="Lunch" id="school_lunch.root" web_icon="school_lunch,static/description/icon.png"/>
     <menuitem name="Configuration" id="school_lunch.config" parent="school_lunch.root" sequence="32"/>
 
     <record model="ir.ui.view" id="allergy_list">
-      <field name="name">Allergies</field>
-      <field name="model">school_lunch.allergy</field>
-      <field name="arch" type="xml">
-        <list string="Allergies" editable="bottom">
-          <field name="code"/>
-          <field name="name"/>
-        </list>
-      </field>
+        <field name="name">Allergies</field>
+        <field name="model">school_lunch.allergy</field>
+        <field name="arch" type="xml">
+            <list string="Allergies" editable="bottom">
+                <field name="code"/>
+                <field name="name"/>
+            </list>
+        </field>
     </record>
     <record model="ir.actions.act_window" id="allergy_act">
-      <field name="name">Allergies</field>
-      <field name="res_model">school_lunch.allergy</field>
-      <field name="view_mode">list</field>
+        <field name="name">Allergies</field>
+        <field name="res_model">school_lunch.allergy</field>
+        <field name="view_mode">list</field>
     </record>
     <menuitem
-            name="Allergies"
-            id="school_lunch.allergy_menu"
-            parent="school_lunch.config"
-            action="school_lunch.allergy_act"
-        />
-
+        name="Allergies"
+        id="school_lunch.allergy_menu"
+        parent="school_lunch.config"
+        action="school_lunch.allergy_act"
+    />
 
     <record model="ir.ui.view" id="class_name_list">
-      <field name="name">Classes</field>
-      <field name="model">school_lunch.class_name</field>
-      <field name="arch" type="xml">
-        <list string="Class Name" editable="bottom">
-          <field name="name"/>
-          <field name="class_type"/>
-          <field name="pricelist_id" optional="hidden"/>
-          <field name="active"/>
-        </list>
-      </field>
+        <field name="name">Classes</field>
+        <field name="model">school_lunch.class_name</field>
+        <field name="arch" type="xml">
+            <list string="Class Name" editable="bottom">
+                <field name="name"/>
+                <field name="class_type"/>
+                <field name="pricelist_id" optional="hidden"/>
+                <field name="active"/>
+            </list>
+        </field>
     </record>
     <record model="ir.actions.act_window" id="class_name_act">
-      <field name="name">Classes</field>
-      <field name="res_model">school_lunch.class_name</field>
-      <field name="view_mode">list</field>
+        <field name="name">Classes</field>
+        <field name="res_model">school_lunch.class_name</field>
+        <field name="view_mode">list</field>
     </record>
     <menuitem id="school_lunch.class_name_menu" parent="school_lunch.config" action="school_lunch.class_name_act"/>
-
 
     <record id="view_school_lunch_kid_search" model="ir.ui.view">
         <field name="name">school.lunch.kid.search</field>
@@ -63,70 +60,69 @@
         </field>
     </record>
 
-
     <record model="ir.ui.view" id="kid_view_form">
-      <field name="name">Kids</field>
-      <field name="model">school_lunch.kid</field>
-      <field name="arch" type="xml">
-        <form string="Kids">
-          <group>
-            <group>
-              <label for="firstname"/>
-              <div class="o_row">
-                  <field name="firstname" placeholder="Firstname"/>
-                  <field name="lastname" placeholder="Lastname"/>
-              </div>
-              <field name="class_id"/>
-              <field name="allergy_ids" widget="many2many_tags"/>
-            </group>
-            <group>
-              <field name="unblock_date"/>
-              <field name="pricelist_id"/>
-              <field name="active"/>
-            </group>
-          </group>
-          <notebook>
-              <page string="Parents">
-                  <field name="parent_ids"/>
-              </page>
-          </notebook>
-        </form>
-      </field>
+        <field name="name">Kids</field>
+        <field name="model">school_lunch.kid</field>
+        <field name="arch" type="xml">
+            <form string="Kids">
+                <group>
+                    <group>
+                        <label for="firstname"/>
+                        <div class="o_row">
+                            <field name="firstname" placeholder="Firstname"/>
+                            <field name="lastname" placeholder="Lastname"/>
+                        </div>
+                        <field name="class_id"/>
+                        <field name="allergy_ids" widget="many2many_tags"/>
+                    </group>
+                    <group>
+                        <field name="unblock_date"/>
+                        <field name="pricelist_id"/>
+                        <field name="active"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Parents">
+                        <field name="parent_ids"/>
+                    </page>
+                </notebook>
+            </form>
+        </field>
     </record>
     <record model="ir.ui.view" id="kid_view_list">
-      <field name="name">Kids</field>
-      <field name="model">school_lunch.kid</field>
-      <field name="arch" type="xml">
-        <list string="Kids" multi_edit="1">
-          <field name="name"/>
-          <field name="shortname"/>
-          <field name="allergy_ids"/>
-          <field name="class_id"/>
-        </list>
-      </field>
+        <field name="name">Kids</field>
+        <field name="model">school_lunch.kid</field>
+        <field name="arch" type="xml">
+            <list string="Kids" multi_edit="1">
+                <field name="name"/>
+                <field name="shortname"/>
+                <field name="allergy_ids"/>
+                <field name="class_id"/>
+            </list>
+        </field>
     </record>
     <record model="ir.actions.act_window" id="kid_name_act">
-      <field name="name">Kids</field>
-      <field name="res_model">school_lunch.kid</field>
-      <field name="view_mode">list,form</field>
+        <field name="name">Kids</field>
+        <field name="res_model">school_lunch.kid</field>
+        <field name="view_mode">list,form</field>
     </record>
     <menuitem id="school_lunch.kid_name_menu" parent="school_lunch.config" action="school_lunch.kid_name_act"/>
 
     <menuitem name="Menu" id="school_lunch.menu_root" parent="school_lunch.root"/>
 
     <record model="ir.ui.view" id="menu_list">
-      <field name="name">Menu</field>
-      <field name="model">school_lunch.menu</field>
-      <field name="arch" type="xml">
-        <list string="Menu" multi_edit="1">
-          <field name="date"/>
-          <field name="cook_id" optional="hidden"/>
-          <field name="meal_type"/>
-          <field name="name"/>
-          <field name="allergy_ids" widget="many2many_tags"/>
-          <field name="color" widget="color_picker"/>
-        </list>
-      </field>
+        <field name="name">Menu</field>
+        <field name="model">school_lunch.menu</field>
+        <field name="arch" type="xml">
+            <list string="Menu" multi_edit="1">
+                <field name="date"/>
+                <field name="cook_id" optional="hidden"/>
+                <field name="meal_type"/>
+                <field name="name"/>
+                <field name="allergy_ids" widget="many2many_tags"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
     </record>
 
     <record id="view_school_lunch_menu_search" model="ir.ui.view">
@@ -135,10 +131,10 @@
         <field name="arch" type="xml">
             <search string="Search Lunch Menus">
                 <field
-                        name="name"
-                        string="Menu"
-                        filter_domain="['|', ('name', 'ilike', self), ('description', 'ilike', self)]"
-                    />
+                    name="name"
+                    string="Menu"
+                    filter_domain="['|', ('name', 'ilike', self), ('description', 'ilike', self)]"
+                />
                 <field name="cook_id"/>
                 <field name="meal_type"/>
                 <separator/>
@@ -151,8 +147,6 @@
            </search>
         </field>
     </record>
-
-
 
     <record model="ir.ui.view" id="menu_calendar">
       <field name="name">Menu</field>
@@ -168,72 +162,70 @@
     </record>
 
     <record model="ir.actions.act_window" id="action_list_orders">
-      <field name="name">Orders</field>
-      <field name="res_model">school_lunch.order</field>
-      <field name="view_mode">list,form,pivot,graph</field>
-      <field name="domain">[('menu_id','=',active_id)]</field>
+        <field name="name">Orders</field>
+        <field name="res_model">school_lunch.order</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="domain">[('menu_id','=',active_id)]</field>
     </record>
 
     <record model="ir.ui.view" id="menu_form">
-      <field name="name">Menu</field>
-      <field name="model">school_lunch.menu</field>
-      <field name="arch" type="xml">
-        <form string="Menu">
-          <sheet>
-              <div class="oe_button_box" name="button_box">
-                  <button
-                                name="school_lunch.action_list_orders"
-                                type="action"
-                                class="oe_stat_button"
-                                icon="edit_square"
-                            >
-                      <field name="order_count" widget="statinfo" string="Orders"/>
-                  </button>
-              </div>
-              <group>
-                  <group>
-                      <field name="name"/>
-                      <field name="description"/>
-                      <field name="allergy_ids" widget="many2many_tags"/>
-                      <field name="color" widget="color_picker"/>
-                  </group>
-                  <group>
-                      <label for="date"/>
-                      <div>
-                          <field name="date"/>
-                          <div>
-                              <field name="weekday" class="oe_inline"/>
-                              <span class="oe_inline">, week </span>
-                              <field name="weekyear" class="oe_inline"/>
-                          </div>
-                      </div>
-                      <field name="cook_id"/>
-                      <field name="meal_type"/>
-                  </group>
-              </group>
-          </sheet>
-        </form>
-      </field>
+        <field name="name">Menu</field>
+        <field name="model">school_lunch.menu</field>
+        <field name="arch" type="xml">
+            <form string="Menu">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="school_lunch.action_list_orders"
+                            type="action"
+                            class="oe_stat_button"
+                            icon="edit_square"
+                        >
+                            <field name="order_count" widget="statinfo" string="Orders"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="description"/>
+                            <field name="allergy_ids" widget="many2many_tags"/>
+                            <field name="color" widget="color_picker"/>
+                        </group>
+                        <group>
+                            <label for="date"/>
+                            <div>
+                                <field name="date"/>
+                                <div>
+                                    <field name="weekday" class="oe_inline"/>
+                                    <span class="oe_inline">, week </span>
+                                    <field name="weekyear" class="oe_inline"/>
+                                </div>
+                            </div>
+                            <field name="cook_id"/>
+                            <field name="meal_type"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
     </record>
-
-
 
     <!-- actions opening views on models -->
     <record model="ir.actions.act_window" id="menu_act">
-      <field name="name">Menu List</field>
-      <field name="res_model">school_lunch.menu</field>
-      <field name="view_mode">list,form,calendar</field>
-      <field name="context">{'display': "description"}</field>
+        <field name="name">Menu List</field>
+        <field name="res_model">school_lunch.menu</field>
+        <field name="view_mode">list,form,calendar</field>
+        <field name="context">{'display': "description"}</field>
     </record>
     <menuitem id="school_lunch.menu_menu" name="Menu" parent="school_lunch.menu_root"/>
 
     <menuitem id="school_lunch.menu_menu_list" parent="school_lunch.menu_menu" action="school_lunch.menu_act"/>
 
     <record model="ir.actions.act_window" id="menu_cal_act">
-      <field name="name">Menu Calendar</field>
-      <field name="res_model">school_lunch.menu</field>
-      <field name="view_mode">calendar,list,form</field>
-      <field name="context">{'display': "description"}</field>
+        <field name="name">Menu Calendar</field>
+        <field name="res_model">school_lunch.menu</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="context">{'display': "description"}</field>
     </record>
     <menuitem id="school_lunch.menu_menu_calendar" parent="school_lunch.menu_menu" action="school_lunch.menu_cal_act"/>
 
@@ -243,29 +235,29 @@
         <field name="target">self</field>
     </record>
     <menuitem
-            id="school_lunch.menu_menu_calendar_print"
-            parent="school_lunch.menu_menu"
-            action="school_lunch.menu_act_url"
-        />
+        id="school_lunch.menu_menu_calendar_print"
+        parent="school_lunch.menu_menu"
+        action="school_lunch.menu_act_url"
+    />
 
 
     <!-- actions opening views on models -->
     <record model="ir.ui.view" id="order_gantt">
-      <field name="name">Orders Gantt</field>
-      <field name="model">school_lunch.order</field>
-      <field name="arch" type="xml">
-        <gantt
-                    string="Kids Lunch"
-                    date_start="date"
-                    date_stop="date_end_gantt"
-                    color="color"
-                    default_group_by="kid_id"
-                    default_scale="month"
-                    precision='{"week":"day:full", "month": "day:full"}'
-                    total_row="true"
-                >
-        </gantt>
-      </field>
+        <field name="name">Orders Gantt</field>
+        <field name="model">school_lunch.order</field>
+        <field name="arch" type="xml">
+            <gantt
+                string="Kids Lunch"
+                date_start="date"
+                date_stop="date_end_gantt"
+                color="color"
+                default_group_by="kid_id"
+                default_scale="month"
+                precision='{"week":"day:full", "month": "day:full"}'
+                total_row="true"
+            >
+            </gantt>
+        </field>
     </record>
 
     <record id="view_school_lunch_order_search" model="ir.ui.view">
@@ -274,10 +266,10 @@
         <field name="arch" type="xml">
             <search string="Search Lunch Orders">
                 <field
-                        name="name"
-                        string="Kid"
-                        filter_domain="['|', ('name', 'ilike', self), ('kid_id', 'ilike', self)]"
-                    />
+                    name="name"
+                    string="Kid"
+                    filter_domain="['|', ('name', 'ilike', self), ('kid_id', 'ilike', self)]"
+                />
                 <field name="class_id"/>
                 <field name="menu_id"/>
                 <field name="meal_type"/>
@@ -296,83 +288,79 @@
         </field>
     </record>
 
-
     <record model="ir.ui.view" id="order_form">
-      <field name="name">Orders</field>
-      <field name="model">school_lunch.order</field>
-      <field name="arch" type="xml">
-        <form string="Orders">
-            <header>
-                <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
-            </header>
-            <sheet>
-                <div class="oe_title">
-                    <h1>
-                        <field name="name" readonly="1"/>
-                    </h1>
-                </div>
-                <group>
+        <field name="name">Orders</field>
+        <field name="model">school_lunch.order</field>
+        <field name="arch" type="xml">
+            <form string="Orders">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
                     <group>
-                        <field name="kid_id"/>
-                        <field name="menu_id"/>
-                        <field name="sale_line_id"/>
+                        <group>
+                            <field name="kid_id"/>
+                            <field name="menu_id"/>
+                            <field name="sale_line_id"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="class_id"/>
+                            <field name="meal_type"/>
+                        </group>
                     </group>
-                    <group>
-                        <field name="date"/>
-                        <field name="class_id"/>
-                        <field name="meal_type"/>
-                    </group>
-                </group>
-            </sheet>
-        </form>
-      </field>
+                </sheet>
+            </form>
+        </field>
     </record>
 
-
     <record model="ir.ui.view" id="order_list">
-      <field name="name">Orders</field>
-      <field name="model">school_lunch.order</field>
-      <field name="arch" type="xml">
-        <list string="Orders">
-          <field name="date"/>
-          <field name="name"/>
-          <field name="menu_id"/>
-          <field name="state"/>
-        </list>
-      </field>
+        <field name="name">Orders</field>
+        <field name="model">school_lunch.order</field>
+        <field name="arch" type="xml">
+            <list string="Orders">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="menu_id"/>
+                <field name="state"/>
+            </list>
+        </field>
     </record>
 
     <record model="ir.actions.server" id="action_open_guest_wizard">
-      <field name="name">Guest Reservation</field>
-      <field name="model_id" ref="school_lunch.model_guest_reservation_wizard"/>
-      <field name="state">code</field>
-      <field name="code">
-            action = model.open_guest_wizard()
-      </field>
+        <field name="name">Guest Reservation</field>
+        <field name="model_id" ref="school_lunch.model_guest_reservation_wizard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.open_guest_wizard()</field>
     </record>
 
     <menuitem
-            id="school_lunch.menu_guest_reservation"
-            parent="school_lunch.menu_root"
-            action="action_open_guest_wizard"
-        />
+        id="school_lunch.menu_guest_reservation"
+        parent="school_lunch.menu_root"
+        action="action_open_guest_wizard"
+    />
 
     <record model="ir.actions.act_window" id="order_act">
-      <field name="name">Orders</field>
-      <field name="res_model">school_lunch.order</field>
-      <field name="view_mode">list,form,pivot,graph,kanban,gantt</field>
-      <field name="context">{'search_default_order_confirm': 1}</field>
+        <field name="name">Orders</field>
+        <field name="res_model">school_lunch.order</field>
+        <field name="view_mode">list,form,pivot,graph,kanban,gantt</field>
+        <field name="context">{'search_default_order_confirm': 1}</field>
     </record>
     <menuitem id="school_lunch.menu_order" parent="school_lunch.menu_root" action="school_lunch.order_act"/>
 
     <record model="ir.actions.act_window" id="order_gantt_act">
-      <field name="name">Monthly Orders</field>
-      <field name="res_model">school_lunch.order</field>
-      <field name="view_mode">gantt,list,form,pivot,graph,kanban</field>
-      <field name="domain">[('state', '=', 'confirmed')]</field>
-      <field
-                name="context"
-            >{'search_default_class_id': 1, 'search_default_group_meal_type': 1, 'search_default_group_kid_id': 1}</field>
+        <field name="name">Monthly Orders</field>
+        <field name="res_model">school_lunch.order</field>
+        <field name="view_mode">gantt,list,form,pivot,graph,kanban</field>
+        <field name="domain">[('state', '=', 'confirmed')]</field>
+        <field
+            name="context"
+        >{'search_default_class_id': 1, 'search_default_group_meal_type': 1, 'search_default_group_kid_id': 1}</field>
     </record>
     <menuitem id="school_lunch.menu_order_gantt" parent="school_lunch.menu_root" action="school_lunch.order_gantt_act"/>
 
@@ -400,30 +388,28 @@
         </field>
     </record>
     <record model="ir.actions.act_window" id="order_pivot_act">
-      <field name="name">Orders Graph</field>
-      <field name="res_model">school_lunch.order</field>
-      <field name="view_mode">graph,pivot,gantt,list,form,kanban</field>
-      <field name="domain">[('state', '=', 'confirmed')]</field>
-      <field name="context">{}</field>
+        <field name="name">Orders Graph</field>
+        <field name="res_model">school_lunch.order</field>
+        <field name="view_mode">graph,pivot,gantt,list,form,kanban</field>
+        <field name="domain">[('state', '=', 'confirmed')]</field>
+        <field name="context">{}</field>
     </record>
     <menuitem
-            id="school_lunch.menu_order_pivot"
-            parent="school_lunch.menu_reporting"
-            action="school_lunch.order_pivot_act"
-        />
+        id="school_lunch.menu_order_pivot"
+        parent="school_lunch.menu_reporting"
+        action="school_lunch.order_pivot_act"
+    />
 
     <record model="ir.actions.act_window" id="order_pivot_class_act">
-      <field name="name">Orders Pivot</field>
-      <field name="res_model">school_lunch.order</field>
-      <field name="view_mode">pivot,graph,gantt,list,form,kanban</field>
-      <field name="domain">[('state', '=', 'confirmed')]</field>
-      <field name="context">{}</field>
+        <field name="name">Orders Pivot</field>
+        <field name="res_model">school_lunch.order</field>
+        <field name="view_mode">pivot,graph,gantt,list,form,kanban</field>
+        <field name="domain">[('state', '=', 'confirmed')]</field>
+        <field name="context">{}</field>
     </record>
     <menuitem
-            id="school_lunch.menu_order_pivot_class"
-            parent="school_lunch.menu_reporting"
-            action="school_lunch.order_pivot_class_act"
-        />
-
-    </data>
+        id="school_lunch.menu_order_pivot_class"
+        parent="school_lunch.menu_reporting"
+        action="school_lunch.order_pivot_class_act"
+    />
 </odoo>
