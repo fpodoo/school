@@ -12,6 +12,7 @@
         <field name="name">Spaghetti Bolognese</field>
         <field name="description">Cuisine du monde</field>
         <field name="cook_id" ref="cook_1"/>
+        <field name="meal_type">meal</field>
         <field name="date" eval="(datetime.now()-relativedelta(weekday=0)).strftime('%Y-%m-%d')"/>
     </record>
     <record id="menu_2" model="school_lunch.menu">
@@ -19,6 +20,7 @@
         <field name="description">Avec peufs</field>
         <field name="color">1</field>
         <field name="cook_id" ref="cook_2"/>
+        <field name="meal_type">meal</field>
         <field name="date" eval="(datetime.now()+relativedelta(weekday=1)).strftime('%Y-%m-%d')"/>
         <field name="allergy_ids" eval="[(6, 0, [ref('school_lunch.allergy_1')])]"/>
     </record>
@@ -26,6 +28,7 @@
         <field name="name">Escalope Milanese</field>
         <field name="description">Cuisine du monde</field>
         <field name="cook_id" ref="cook_1"/>
+        <field name="meal_type">meal</field>
         <field name="date" eval="(datetime.now()+relativedelta(weekday=3)).strftime('%Y-%m-%d')"/>
         <field name="color">3</field>
     </record>
@@ -33,6 +36,7 @@
         <field name="name">Poisson</field>
         <field name="description">Fish stick</field>
         <field name="cook_id" ref="cook_1"/>
+        <field name="meal_type">meal</field>
         <field name="date" eval="(datetime.now()+relativedelta(weekday=4)).strftime('%Y-%m-%d')"/>
         <field name="allergy_ids" eval="[(6, 0, [ref('school_lunch.allergy_2'), ref('school_lunch.allergy_5')])]"/>
     </record>
