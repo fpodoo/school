@@ -44,9 +44,6 @@ class Menu(models.Model):
     )
     allergy_ids = fields.Many2many("school_lunch.allergy", string="Allergies")
     order_count = fields.Integer("# of Orders", compute="_compute_order_count")
-    kid_meal_type = fields.Selection(
-        [("0", "Soup"), ("1", "Meal"), ("off", "Day Off")], "Kid Meal", compute="_compute_kid_meal_type", default=False
-    )
 
     def _default_date(self):
         latest = self.search([], limit=1)
@@ -89,16 +86,6 @@ class Menu(models.Model):
                 return True
             record.weekday = str(record.date.weekday())
             record.weekyear = record.date.isocalendar()[1]
-
-    @api.depends_context("kid")
-    def _compute_kid_meal_type(self):
-        if not self.context.get("kid"):
-            self.kid_meal_id = False
-        self.env["school_lunch.order"].read_group(
-            [("kid_id", "=", int(self.context["kid"])), ("id", "in", self.ids)], ["menu_id"], ["menu_id"]
-        )
-        for menu in self:
-            menu.kid_meal_type = "1"
 
 
 class Order(models.Model):

@@ -190,7 +190,6 @@ msgid "Day"
 msgstr "Jour"
 
 #. module: school_lunch
-#: model:ir.model.fields.selection,name:school_lunch.selection__school_lunch_menu__kid_meal_type__off
 #: model:ir.model.fields.selection,name:school_lunch.selection__school_lunch_menu__meal_type__off
 msgid "Day Off"
 msgstr "Fermeture"
@@ -326,11 +325,6 @@ msgid "Kid"
 msgstr "Enfant"
 
 #. module: school_lunch
-#: model:ir.model.fields,field_description:school_lunch.field_school_lunch_menu__kid_meal_type
-msgid "Kid Meal"
-msgstr "Repas de l'enfant"
-
-#. module: school_lunch
 #: model:ir.model.fields,field_description:school_lunch.field_school_lunch_order__name
 msgid "Kid Name"
 msgstr "Nom de l'enfant"
@@ -440,7 +434,6 @@ msgstr "Repas : Rappel pour les parents"
 #. openerp-web
 #: code:addons/school_lunch/static/src/xml/lunch_menu.xml:0
 #: code:addons/school_lunch/static/src/xml/lunch_menu.xml:0
-#: model:ir.model.fields.selection,name:school_lunch.selection__school_lunch_menu__kid_meal_type__1
 #: model:ir.model.fields.selection,name:school_lunch.selection__school_lunch_menu__meal_type__meal
 #, python-format
 msgid "Meal"
@@ -680,7 +673,6 @@ msgstr "Nom court"
 #. openerp-web
 #: code:addons/school_lunch/static/src/xml/lunch_menu.xml:0
 #: code:addons/school_lunch/static/src/xml/lunch_menu.xml:0
-#: model:ir.model.fields.selection,name:school_lunch.selection__school_lunch_menu__kid_meal_type__0
 #: model:ir.model.fields.selection,name:school_lunch.selection__school_lunch_menu__meal_type__soup
 #: model:product.product,name:school_lunch.product_soup
 #: model:product.template,name:school_lunch.product_soup_product_template

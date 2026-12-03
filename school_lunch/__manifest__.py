@@ -47,6 +47,7 @@
         ],
         "web.assets_frontend": [
             "school_lunch/static/src/js/*.js",
+            "school_lunch/static/src/xml/*.xml",
             "school_lunch/static/src/scss/school_lunch.scss",
         ],
         "web.assets_qweb": [],

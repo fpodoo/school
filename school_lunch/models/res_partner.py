@@ -13,7 +13,7 @@ class Partner(models.Model):
             if not partner.kid_ids:
                 partner.lunch_url = False
                 continue
-            base = self.env["ir.config_parameter"].sudo().get_param("web.base.url")
+            base = self.env["ir.config_parameter"].sudo().get_str("web.base.url")
             partner.lunch_url = (
                 base + "/school/kid/add/" + ",".join(partner.kid_ids.mapped("uuid")) + "/" + str(partner.id)
             )

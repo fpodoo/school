@@ -5,10 +5,10 @@ from odoo.http import request
 class Website(models.Model):
     _inherit = "website"
 
-    def _get_current_pricelist(self):
+    def _get_and_cache_current_pricelist(self):
         # Lunch carts are priced from the kids' pricelist, not from the parent's pricelist
         pricelist = self._school_lunch_kids_pricelist()
-        return pricelist or super()._get_current_pricelist()
+        return pricelist or super()._get_and_cache_current_pricelist()
 
     def _school_lunch_kids_pricelist(self):
         if not request:

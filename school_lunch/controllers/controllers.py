@@ -107,7 +107,7 @@ class SchoolLunch(http.Controller):
         for k in kids:
             for parent in k.parent_ids:
                 if parent.id == partner_id:
-                    sale_order = request.website.sale_get_order(force_create=True)
+                    sale_order = request.cart or request.env.website._create_cart()
                     sale_order.partner_id = partner_id
                     sale_order.partner_invoice_id = partner_id
                     sale_order.partner_shipping_id = partner_id
@@ -127,10 +127,7 @@ class SchoolLunch(http.Controller):
     def school_order_set(self, orders, **kwargs):
         if not orders:
             return False
-        sale_order = request.website.sale_get_order(force_create=True)
-        if sale_order.state != "draft":
-            request.session["sale_order_id"] = None
-            sale_order = request.website.sale_get_order(force_create=True)
+        sale_order = request.cart or request.env.website._create_cart()
         sale_order.order_line = sale_order.order_line.filtered(lambda line: not line.lunch_ids)
 
         menus = request.env["school_lunch.menu"].browse(map(int, orders.keys()))
@@ -142,7 +139,7 @@ class SchoolLunch(http.Controller):
                 kid_o = request.env["school_lunch.kid"].browse(kid).sudo()
                 pricelist = kid_o.pricelist_id or kid_o.class_id.pricelist_id
                 if pricelist:
-                    result = pricelist._get_product_price(product, 1, False)
+                    result = pricelist._get_product_price(product, 1)
                     price = result
                 key = (menu.meal_type, product, price)
                 meals.setdefault(key, [])
@@ -156,10 +153,10 @@ class SchoolLunch(http.Controller):
                 .create(
                     {
                         "product_id": product.id,
-                        "tax_id": product.taxes_id,
+                        "tax_ids": product.taxes_id._filter_taxes_by_company(so.company_id),
                         "name": product.name,
                         "product_uom_qty": len(orders),
-                        "product_uom": product.uom_id.id,
+                        "product_uom_id": product.uom_id.id,
                         "price_unit": price,
                         "order_id": so.id,
                     }

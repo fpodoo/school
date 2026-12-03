@@ -1,4 +1,5 @@
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 
 class SaleOrderLine(models.Model):
@@ -32,7 +33,7 @@ class SaleOrder(models.Model):
             for line in order.order_line:
                 if line.lunch_ids:
                     if line.product_uom_qty > len(line.lunch_ids):
-                        raise "Can not order more meals than reserved in the lunch"
+                        raise UserError(self.env._("Can not order more meals than reserved in the lunch"))
                     qty = int(line.product_uom_qty)
                     line.lunch_ids[:qty].write({"state": "confirmed"})
                     line.lunch_ids[qty:].write({"sale_line_id": False})
@@ -44,10 +45,8 @@ class SaleOrder(models.Model):
                 line.lunch_ids.unlink()
         return super()._action_cancel()
 
-    def _cart_update(self, product_id=None, line_id=None, add_qty=0, set_qty=0, *args, **kwargs):
-        if line_id:
-            line = self.env["sale.order.line"].browse(line_id)
-            if line.lunch_ids:
-                if set_qty or (add_qty is not None):
-                    return {"line_id": line.id, "quantity": line.product_uom_qty, "option_ids": []}
-        return super()._cart_update(product_id, line_id, add_qty, set_qty, *args, **kwargs)
+    def _cart_update_line_quantity(self, line_id, quantity, **kwargs):
+        line = self.order_line.filtered(lambda sol: sol.id == line_id)
+        if line.lunch_ids:
+            return {"line_id": line.id, "quantity": line.product_uom_qty}
+        return super()._cart_update_line_quantity(line_id, quantity, **kwargs)
